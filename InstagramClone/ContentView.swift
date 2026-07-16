@@ -9,13 +9,15 @@ import SwiftUI
 
 struct ContentView: View {
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        
+        
+        NavigationView {
+            TabView(selection: /*@START_MENU_TOKEN@*//*@PLACEHOLDER=Selection@*/.constant(1)/*@END_MENU_TOKEN@*/) {
+                Text("Home").tabItem { Image(Asset.home.name) }
+                Text("Search").tabItem { Text("Tab Label 2") }
+                Text("Search").tabItem { Text("Tab Label 3") }
+            }
         }
-        .padding()
     }
 }
 
