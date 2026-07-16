@@ -8,11 +8,21 @@
 import SwiftUI
 
 struct Story: View {
+    let imageName: String
+    
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        Button(action: {}) {
+            Image(imageName)
+                .resizable()
+                .frame(width:64, height: 64)
+                .aspectRatio(contentMode: .fill)
+                .clipShape(Circle())
+                .overlay(Circle().stroke(Color.white, lineWidth: 5))
+                .overlay(Circle().stroke(LinearGradient(gradient: Gradient(colors: [Color.red, Color.orange]), startPoint: .bottomLeading, endPoint: .topTrailing), lineWidth: 2))
+        }
     }
 }
 
 #Preview {
-    Story()
+    Story(imageName: Asset.avatar2.name)
 }

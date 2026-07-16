@@ -10,13 +10,26 @@ import SwiftUI
 struct ContentView: View {
     var body: some View {
         
-        
         NavigationView {
-            TabView(selection: /*@START_MENU_TOKEN@*//*@PLACEHOLDER=Selection@*/.constant(1)/*@END_MENU_TOKEN@*/) {
-                Text("Home").tabItem { Image(Asset.home.name) }
-                Text("Search").tabItem { Text("Tab Label 2") }
-                Text("Search").tabItem { Text("Tab Label 3") }
+            TabView{
+                VStack{
+                    Navigation()
+                        .padding(.horizontal)
+                    StoryList()
+                        .padding(.leading)
+                    ScrollView(showsIndicators: false) { ForEach(0..<10) { _ in FeedItem()
+                    }
+                    }
+                    Spacer()
+                }
+                .navigationBarHidden(true)
+                .tabItem { Image(Asset.home.name) }
+                Text("Search").tabItem { Image(Asset.search.name) }
+                Text("Reels").tabItem { Image(Asset.reels.name) }
+                Text("Shooping").tabItem { Image(Asset.shop.name) }
+                Text("Profile").tabItem { Image(Asset.meTab.name) }
             }
+            .font(.headline)
         }
     }
 }

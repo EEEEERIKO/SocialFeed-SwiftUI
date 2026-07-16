@@ -9,7 +9,17 @@ import SwiftUI
 
 struct Navigation: View {
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        HStack {
+            Image(Asset.logo.name)
+            Spacer()
+            ForEach(["add", "heart", "messenger"],
+                    id: \.self) { imageName in
+            NavigationLink(
+                destination: Text(imageName)) {
+                    Image(imageName)
+                }
+            }
+        }
     }
 }
 

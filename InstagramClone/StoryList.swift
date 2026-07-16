@@ -8,8 +8,34 @@
 import SwiftUI
 
 struct StoryList: View {
+    static let imageNames = [
+        Asset.avatar0.name,
+        Asset.avatar1.name,
+        Asset.avatar2.name,
+        Asset.avatar3.name,
+        Asset.avatar2.name,
+        Asset.avatar0.name,
+        Asset.avatar1.name,
+        Asset.avatar1.name,
+        Asset.avatar3.name,
+        Asset.avatar2.name,
+        Asset.avatar0.name,
+
+    ]
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack {
+                ForEach(Array(StoryList.imageNames.enumerated()), id: \.offset)
+                    { index, name in
+                        VStack(spacing: 0) {
+                            Story(imageName: name)
+                            Text(name)
+                                .font(.system(size: 12))
+                        }
+
+                    }
+            }.padding(.vertical)
+        }
     }
 }
 
